@@ -60,7 +60,7 @@ export const profilesQuery = queryOptions({
   queryFn: async () => {
     const { data, error } = await supabase
       .from("profiles")
-      .select("*, recommendations(id)")
+      .select("*, recommendations!recommendations_user_id_fkey(id)")
       .order("display_name");
     if (error) throw error;
     return data;
@@ -83,7 +83,7 @@ export const readingListQuery = (userId: string) =>
     queryFn: async () => {
       const { data, error } = await supabase
         .from("reading_list")
-        .select("created_at, recommendations(*, profiles!recommendations_user_id_fkey(id, display_name), comments(rating), reading_list(user_id))")
+        .select("created_at, recommendations!reading_list_recommendation_id_fkey(*, profiles!recommendations_user_id_fkey(id, display_name), comments(rating), reading_list(user_id))")
         .eq("user_id", userId)
         .order("created_at", { ascending: false });
       if (error) throw error;
