@@ -16,6 +16,8 @@ export const Route = createFileRoute("/_authenticated")({
 const nav = [
   { to: "/polka", label: "Półka" },
   { to: "/do-przeczytania", label: "Do przeczytania" },
+  { to: "/spotkania", label: "Spotkania" },
+  { to: "/czat", label: "Czat" },
   { to: "/znajomi", label: "Znajomi" },
   { to: "/profil", label: "Mój profil" },
 ] as const;
