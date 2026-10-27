@@ -83,7 +83,7 @@ export const readingListQuery = (userId: string) =>
     queryFn: async () => {
       const { data, error } = await supabase
         .from("reading_list")
-        .select("created_at, recommendations(" + REC_SELECT + ")")
+        .select("created_at, recommendations(*, profiles(id, display_name), comments(rating), reading_list(user_id))")
         .eq("user_id", userId)
         .order("created_at", { ascending: false });
       if (error) throw error;
