@@ -35,7 +35,7 @@ function Index() {
         <div>
           <p className="mb-3 text-sm font-semibold uppercase tracking-widest text-sage-deep">Prywatny klub książki</p>
           <h1 className="text-4xl font-bold leading-tight md:text-6xl">
-            Najlepsze książki poleca <em className="text-primary">przyjaciel</em>.
+            Najlepsze książki poleca <em className="text-primary">przyjaciółka</em>.
           </h1>
           <p className="mt-5 max-w-md text-lg text-muted-foreground">
             Miejsce tylko dla Waszej paczki — dzielcie się lekturami, oceniajcie je i nie gubcie tytułów, które chcecie przeczytać.
