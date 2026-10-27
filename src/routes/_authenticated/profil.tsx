@@ -31,14 +31,14 @@ function Profile() {
   async function save(e: React.FormEvent) {
     e.preventDefault();
     const { error } = await supabase.from("profiles").update(f).eq("id", me.id);
-    if (error) return toast.error("Nie udało się zapisać.");
+    if (error) { toast.error("Nie udało się zapisać."); return; }
     toast.success("Zapisano profil");
     qc.invalidateQueries();
   }
 
   async function createInvite() {
     const { error } = await supabase.from("invite_codes").insert({ code: newCode(), created_by: me.id, max_uses: 1 });
-    if (error) return toast.error("Nie udało się utworzyć kodu.");
+    if (error) { toast.error("Nie udało się utworzyć kodu."); return; }
     qc.invalidateQueries({ queryKey: ["invites"] });
   }
 

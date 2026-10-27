@@ -39,7 +39,7 @@ function AddRec() {
       .select("id")
       .single();
     setBusy(false);
-    if (error) return toast.error("Nie udało się zapisać. Spróbuj ponownie.");
+    if (error) { toast.error("Nie udało się zapisać. Spróbuj ponownie."); return; }
     await qc.invalidateQueries({ queryKey: ["recommendations"] });
     toast.success("Dodano na półkę!");
     navigate({ to: "/ksiazka/$id", params: { id: data.id } });

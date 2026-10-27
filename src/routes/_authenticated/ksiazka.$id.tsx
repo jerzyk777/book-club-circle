@@ -46,7 +46,7 @@ function BookPage() {
     const { error } = saved
       ? await supabase.from("reading_list").delete().eq("user_id", userId).eq("recommendation_id", id)
       : await supabase.from("reading_list").insert({ recommendation_id: id });
-    if (error) return toast.error("Nie udało się.");
+    if (error) { toast.error("Nie udało się."); return; }
     toast.success(saved ? "Usunięto z listy" : "Dodano do „chcę przeczytać”");
     refresh();
   }
@@ -55,7 +55,7 @@ function BookPage() {
     e.preventDefault();
     if (!body.trim()) return;
     const { error } = await supabase.from("comments").insert({ recommendation_id: id, body: body.trim(), rating });
-    if (error) return toast.error("Nie udało się dodać komentarza.");
+    if (error) { toast.error("Nie udało się dodać komentarza."); return; }
     setBody("");
     setRating(null);
     refresh();

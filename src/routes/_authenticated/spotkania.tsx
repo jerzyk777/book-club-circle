@@ -58,7 +58,7 @@ function Meetings() {
       })
       .select("id")
       .single();
-    if (error) return toast.error("Nie udało się zapisać spotkania.");
+    if (error) { toast.error("Nie udało się zapisać spotkania."); return; }
     await supabase.from("meeting_attendees").insert({ meeting_id: m.id });
     setF({ title: "", starts_at: "", place: "", notes: "", recommendation_id: "" });
     setOpen(false);
@@ -69,7 +69,7 @@ function Meetings() {
     const { error } = going
       ? await supabase.from("meeting_attendees").delete().eq("meeting_id", id).eq("user_id", userId)
       : await supabase.from("meeting_attendees").insert({ meeting_id: id });
-    if (error) return toast.error("Nie udało się.");
+    if (error) { toast.error("Nie udało się."); return; }
     refresh();
   }
 

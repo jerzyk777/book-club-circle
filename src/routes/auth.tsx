@@ -9,7 +9,7 @@ import { Label } from "@/components/ui/label";
 type Search = { tryb?: "rejestracja" };
 
 export const Route = createFileRoute("/auth")({
-  validateSearch: (s: Record<string, unknown>): Search => (s.tryb === "rejestracja" ? { tryb: "rejestracja" } : {}),
+  validateSearch: (s: Record<string, unknown>): Search => (s["tryb"] === "rejestracja" ? { tryb: "rejestracja" } : {}),
   head: () => ({
     meta: [
       { title: "Logowanie — Zakładka" },
