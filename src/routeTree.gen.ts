@@ -12,10 +12,12 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AuthRouteImport } from './routes/auth'
+import { Route as AuthenticatedCzatRouteImport } from './routes/_authenticated/czat'
 import { Route as AuthenticatedDoPrzeczytaniaRouteImport } from './routes/_authenticated/do-przeczytania'
 import { Route as AuthenticatedDodajRouteImport } from './routes/_authenticated/dodaj'
 import { Route as AuthenticatedPolkaRouteImport } from './routes/_authenticated/polka'
 import { Route as AuthenticatedProfilRouteImport } from './routes/_authenticated/profil'
+import { Route as AuthenticatedSpotkaniaRouteImport } from './routes/_authenticated/spotkania'
 import { Route as AuthenticatedZnajomiRouteImport } from './routes/_authenticated/znajomi'
 import { Route as AuthenticatedKsiazkaIdRouteImport } from './routes/_authenticated/ksiazka.$id'
 import { Route as AuthenticatedZnajomiIdRouteImport } from './routes/_authenticated/znajomi.$id'
@@ -33,6 +35,11 @@ const AuthRoute = AuthRouteImport.update({
   id: '/auth',
   path: '/auth',
   getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedCzatRoute = AuthenticatedCzatRouteImport.update({
+  id: '/czat',
+  path: '/czat',
+  getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const AuthenticatedDoPrzeczytaniaRoute =
   AuthenticatedDoPrzeczytaniaRouteImport.update({
@@ -55,6 +62,11 @@ const AuthenticatedProfilRoute = AuthenticatedProfilRouteImport.update({
   path: '/profil',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedSpotkaniaRoute = AuthenticatedSpotkaniaRouteImport.update({
+  id: '/spotkania',
+  path: '/spotkania',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedZnajomiRoute = AuthenticatedZnajomiRouteImport.update({
   id: '/znajomi',
   path: '/znajomi',
@@ -74,10 +86,12 @@ const AuthenticatedZnajomiIdRoute = AuthenticatedZnajomiIdRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
+  '/czat': typeof AuthenticatedCzatRoute
   '/do-przeczytania': typeof AuthenticatedDoPrzeczytaniaRoute
   '/dodaj': typeof AuthenticatedDodajRoute
   '/polka': typeof AuthenticatedPolkaRoute
   '/profil': typeof AuthenticatedProfilRoute
+  '/spotkania': typeof AuthenticatedSpotkaniaRoute
   '/znajomi': typeof AuthenticatedZnajomiRouteWithChildren
   '/ksiazka/$id': typeof AuthenticatedKsiazkaIdRoute
   '/znajomi/$id': typeof AuthenticatedZnajomiIdRoute
@@ -85,10 +99,12 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
+  '/czat': typeof AuthenticatedCzatRoute
   '/do-przeczytania': typeof AuthenticatedDoPrzeczytaniaRoute
   '/dodaj': typeof AuthenticatedDodajRoute
   '/polka': typeof AuthenticatedPolkaRoute
   '/profil': typeof AuthenticatedProfilRoute
+  '/spotkania': typeof AuthenticatedSpotkaniaRoute
   '/znajomi': typeof AuthenticatedZnajomiRouteWithChildren
   '/ksiazka/$id': typeof AuthenticatedKsiazkaIdRoute
   '/znajomi/$id': typeof AuthenticatedZnajomiIdRoute
@@ -98,10 +114,12 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/auth': typeof AuthRoute
+  '/_authenticated/czat': typeof AuthenticatedCzatRoute
   '/_authenticated/do-przeczytania': typeof AuthenticatedDoPrzeczytaniaRoute
   '/_authenticated/dodaj': typeof AuthenticatedDodajRoute
   '/_authenticated/polka': typeof AuthenticatedPolkaRoute
   '/_authenticated/profil': typeof AuthenticatedProfilRoute
+  '/_authenticated/spotkania': typeof AuthenticatedSpotkaniaRoute
   '/_authenticated/znajomi': typeof AuthenticatedZnajomiRouteWithChildren
   '/_authenticated/ksiazka/$id': typeof AuthenticatedKsiazkaIdRoute
   '/_authenticated/znajomi/$id': typeof AuthenticatedZnajomiIdRoute
@@ -111,10 +129,12 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/auth'
+    | '/czat'
     | '/do-przeczytania'
     | '/dodaj'
     | '/polka'
     | '/profil'
+    | '/spotkania'
     | '/znajomi'
     | '/ksiazka/$id'
     | '/znajomi/$id'
@@ -122,10 +142,12 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/auth'
+    | '/czat'
     | '/do-przeczytania'
     | '/dodaj'
     | '/polka'
     | '/profil'
+    | '/spotkania'
     | '/znajomi'
     | '/ksiazka/$id'
     | '/znajomi/$id'
@@ -134,10 +156,12 @@ export interface FileRouteTypes {
     | '/'
     | '/_authenticated'
     | '/auth'
+    | '/_authenticated/czat'
     | '/_authenticated/do-przeczytania'
     | '/_authenticated/dodaj'
     | '/_authenticated/polka'
     | '/_authenticated/profil'
+    | '/_authenticated/spotkania'
     | '/_authenticated/znajomi'
     | '/_authenticated/ksiazka/$id'
     | '/_authenticated/znajomi/$id'
@@ -172,6 +196,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/czat': {
+      id: '/_authenticated/czat'
+      path: '/czat'
+      fullPath: '/czat'
+      preLoaderRoute: typeof AuthenticatedCzatRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/do-przeczytania': {
       id: '/_authenticated/do-przeczytania'
       path: '/do-przeczytania'
@@ -198,6 +229,13 @@ declare module '@tanstack/react-router' {
       path: '/profil'
       fullPath: '/profil'
       preLoaderRoute: typeof AuthenticatedProfilRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/spotkania': {
+      id: '/_authenticated/spotkania'
+      path: '/spotkania'
+      fullPath: '/spotkania'
+      preLoaderRoute: typeof AuthenticatedSpotkaniaRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/znajomi': {
@@ -236,19 +274,23 @@ const AuthenticatedZnajomiRouteWithChildren =
   AuthenticatedZnajomiRoute._addFileChildren(AuthenticatedZnajomiRouteChildren)
 
 interface AuthenticatedRouteRouteChildren {
+  AuthenticatedCzatRoute: typeof AuthenticatedCzatRoute
   AuthenticatedDoPrzeczytaniaRoute: typeof AuthenticatedDoPrzeczytaniaRoute
   AuthenticatedDodajRoute: typeof AuthenticatedDodajRoute
   AuthenticatedPolkaRoute: typeof AuthenticatedPolkaRoute
   AuthenticatedProfilRoute: typeof AuthenticatedProfilRoute
+  AuthenticatedSpotkaniaRoute: typeof AuthenticatedSpotkaniaRoute
   AuthenticatedZnajomiRoute: typeof AuthenticatedZnajomiRouteWithChildren
   AuthenticatedKsiazkaIdRoute: typeof AuthenticatedKsiazkaIdRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedCzatRoute: AuthenticatedCzatRoute,
   AuthenticatedDoPrzeczytaniaRoute: AuthenticatedDoPrzeczytaniaRoute,
   AuthenticatedDodajRoute: AuthenticatedDodajRoute,
   AuthenticatedPolkaRoute: AuthenticatedPolkaRoute,
   AuthenticatedProfilRoute: AuthenticatedProfilRoute,
+  AuthenticatedSpotkaniaRoute: AuthenticatedSpotkaniaRoute,
   AuthenticatedZnajomiRoute: AuthenticatedZnajomiRouteWithChildren,
   AuthenticatedKsiazkaIdRoute: AuthenticatedKsiazkaIdRoute,
 }

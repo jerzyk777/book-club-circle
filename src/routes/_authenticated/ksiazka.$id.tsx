@@ -1,7 +1,7 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useQueryClient, useSuspenseQuery } from "@tanstack/react-query";
 import { useState } from "react";
-import { Bookmark, BookmarkCheck, ExternalLink, Trash2 } from "lucide-react";
+import { Bookmark, BookmarkCheck, ExternalLink, Share2, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
@@ -9,6 +9,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { BookCover } from "@/components/BookCard";
 import { Stars, StarInput } from "@/components/Stars";
 import { averageRating, parseLinks, serviceSearchLinks } from "@/lib/books";
+import { whatsappShareUrl } from "@/lib/share";
 import { commentsQuery, recommendationQuery } from "@/lib/queries";
 
 export const Route = createFileRoute("/_authenticated/ksiazka/$id")({
@@ -89,6 +90,9 @@ function BookPage() {
           <Button onClick={toggleSave} variant={saved ? "secondary" : "default"}>
             {saved ? <BookmarkCheck className="h-4 w-4" /> : <Bookmark className="h-4 w-4" />}
             {saved ? "Na mojej liście" : "Chcę przeczytać"}
+          </Button>
+          <Button variant="outline" asChild>
+            <a href={whatsappShareUrl(`📖 ${rec.title} — ${rec.author}\n„${rec.why}”\n${typeof window !== "undefined" ? window.location.href : ""}`)} target="_blank" rel="noreferrer"><Share2 className="h-4 w-4" />Udostępnij na WhatsAppie</a>
           </Button>
           {rec.user_id === userId && <Button variant="ghost" onClick={removeRec}><Trash2 className="h-4 w-4" />Usuń</Button>}
         </div>
