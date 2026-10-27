@@ -16,7 +16,7 @@ const meetingsQuery = queryOptions({
   queryFn: async () => {
     const { data, error } = await supabase
       .from("meetings")
-      .select("*, profiles(display_name), recommendations(id, title, author), meeting_attendees(user_id, profiles(display_name))")
+      .select("*, profiles!meetings_user_id_fkey(display_name), recommendations(id, title, author), meeting_attendees(user_id, profiles(display_name))")
       .order("starts_at");
     if (error) throw error;
     return data;

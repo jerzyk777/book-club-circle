@@ -2,7 +2,7 @@ import { queryOptions } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 
 const REC_SELECT =
-  "*, profiles(id, display_name), comments(rating), reading_list(user_id)";
+  "*, profiles!recommendations_user_id_fkey(id, display_name), comments(rating), reading_list(user_id)";
 
 export const recommendationsQuery = queryOptions({
   queryKey: ["recommendations"],
@@ -22,7 +22,7 @@ export const recommendationQuery = (id: string) =>
     queryFn: async () => {
       const { data, error } = await supabase
         .from("recommendations")
-        .select("*, profiles(id, display_name), reading_list(user_id)")
+        .select("*, profiles!recommendations_user_id_fkey(id, display_name), reading_list(user_id)")
         .eq("id", id)
         .maybeSingle();
       if (error) throw error;
@@ -83,7 +83,7 @@ export const readingListQuery = (userId: string) =>
     queryFn: async () => {
       const { data, error } = await supabase
         .from("reading_list")
-        .select("created_at, recommendations(*, profiles(id, display_name), comments(rating), reading_list(user_id))")
+        .select("created_at, recommendations(*, profiles!recommendations_user_id_fkey(id, display_name), comments(rating), reading_list(user_id))")
         .eq("user_id", userId)
         .order("created_at", { ascending: false });
       if (error) throw error;
