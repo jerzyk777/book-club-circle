@@ -14,99 +14,6 @@ export type Database = {
   }
   public: {
     Tables: {
-      books: {
-        Row: {
-          author: string
-          category: string | null
-          cover_path: string | null
-          created_at: string
-          created_by: string
-          deleted_at: string | null
-          description: string | null
-          id: string
-          recommended_by: string
-          title: string
-          updated_at: string
-          updated_by: string
-        }
-        Insert: {
-          author: string
-          category?: string | null
-          cover_path?: string | null
-          created_at?: string
-          created_by: string
-          deleted_at?: string | null
-          description?: string | null
-          id?: string
-          recommended_by: string
-          title: string
-          updated_at?: string
-          updated_by: string
-        }
-        Update: {
-          author?: string
-          category?: string | null
-          cover_path?: string | null
-          created_at?: string
-          created_by?: string
-          deleted_at?: string | null
-          description?: string | null
-          id?: string
-          recommended_by?: string
-          title?: string
-          updated_at?: string
-          updated_by?: string
-        }
-        Relationships: []
-      }
-      change_log: {
-        Row: {
-          action: string
-          actor: string
-          after: Json | null
-          before: Json | null
-          book_id: string
-          book_title: string
-          created_at: string
-          id: number
-        }
-        Insert: {
-          action: string
-          actor: string
-          after?: Json | null
-          before?: Json | null
-          book_id: string
-          book_title: string
-          created_at?: string
-          id?: number
-        }
-        Update: {
-          action?: string
-          actor?: string
-          after?: Json | null
-          before?: Json | null
-          book_id?: string
-          book_title?: string
-          created_at?: string
-          id?: number
-        }
-        Relationships: []
-      }
-      club_settings: {
-        Row: {
-          id: number
-          password: string
-        }
-        Insert: {
-          id?: number
-          password: string
-        }
-        Update: {
-          id?: number
-          password?: string
-        }
-        Relationships: []
-      }
       comments: {
         Row: {
           body: string
@@ -391,16 +298,7 @@ export type Database = {
       }
     }
     Views: {
-      historia_zmian: {
-        Row: {
-          book_id: string | null
-          co: string | null
-          ksiazka: string | null
-          kiedy: string | null
-          kto: string | null
-        }
-        Relationships: []
-      }
+      [_ in never]: never
     }
     Functions: {
       is_member: { Args: Record<PropertyKey, never>; Returns: boolean }
