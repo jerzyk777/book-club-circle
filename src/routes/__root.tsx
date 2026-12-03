@@ -13,7 +13,6 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { Toaster } from "@/components/ui/sonner";
-import { supabase } from "@/integrations/supabase/client";
 
 function NotFoundComponent() {
   return (
@@ -21,7 +20,9 @@ function NotFoundComponent() {
       <div className="max-w-md text-center">
         <h1 className="text-7xl font-bold text-foreground">404</h1>
         <h2 className="mt-4 text-xl font-semibold text-foreground">Nie ma takiej strony</h2>
-        <p className="mt-2 text-sm text-muted-foreground">Ta strona zniknęła jak zakładka w starej książce.</p>
+        <p className="mt-2 text-sm text-muted-foreground">
+          Ta strona zniknęła jak zakładka w starej książce.
+        </p>
         <div className="mt-6">
           <Link
             to="/"
@@ -46,7 +47,9 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
         <h1 className="text-xl font-semibold tracking-tight text-foreground">Coś poszło nie tak</h1>
-        <p className="mt-2 text-sm text-muted-foreground">Spróbuj odświeżyć stronę albo wróć na start.</p>
+        <p className="mt-2 text-sm text-muted-foreground">
+          Spróbuj odświeżyć stronę albo wróć na start.
+        </p>
         <div className="mt-6 flex flex-wrap justify-center gap-2">
           <button
             onClick={() => {
@@ -73,9 +76,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
   head: () => ({
     meta: [
       { charSet: "utf-8" },
-      { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Zakładka — rekomendacje książek wśród przyjaciół" },
-      { name: "description", content: "Prywatny klub książki: polecajcie sobie lektury, oceniajcie i zapisujcie na później." },
+      { name: "viewport", content: "width=device-width, initial-scale=1, viewport-fit=cover" },
+      { title: "Zakładka — książki polecane w naszej grupie" },
+      { name: "description", content: "Lista książek polecanych sobie nawzajem w naszej grupie." },
+      { name: "theme-color", content: "#faf6f0" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -112,18 +116,6 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
-  const router = useRouter();
-
-  useEffect(() => {
-    const { data } = supabase.auth.onAuthStateChange((event) => {
-      if (event !== "SIGNED_IN" && event !== "SIGNED_OUT" && event !== "USER_UPDATED") return;
-      router.invalidate();
-      if (event === "SIGNED_OUT") queryClient.clear();
-      else queryClient.invalidateQueries();
-    });
-    return () => data.subscription.unsubscribe();
-  }, [router, queryClient]);
-
   return (
     <QueryClientProvider client={queryClient}>
       <Outlet />

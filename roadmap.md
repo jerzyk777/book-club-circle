@@ -1,7 +1,12 @@
 # Roadmap
-- [x] Rekomendacje, oceny/komentarze, lista do przeczytania, profile, linki do serwisów
-- [x] Zaproszenia (kody)
-- [x] Prosty czat grupy (uzupełnienie WhatsAppa)
-- [x] Kalendarz spotkań na żywo
-- [x] Usunąć ilustrację ze strony startowej
-- [x] Przycisk „Udostępnij na WhatsAppie” (książki, spotkania)
+
+## Uproszczona wersja (grudzień 2026)
+- [x] Wejście na wspólne hasło klubu + imię (bez kont)
+- [x] Wspólny feed: najnowsze na górze, wyszukiwarka, filtr „poleca…”
+- [x] Dodawanie/edycja: tytuł, autor, kategoria, kto poleca, opis, okładka ze zdjęcia
+- [x] Udostępnianie na WhatsAppie
+- [x] Usuwanie = ukrywanie + historia zmian (tabela `change_log`, widok `historia_zmian`)
+- [x] Usunięte: konta, zaproszenia, oceny, komentarze, spotkania, czat, znajomi, linki do księgarń
+
+## Na później
+- [ ] Osobista lista „Do przeczytania” (przypisana do imienia)

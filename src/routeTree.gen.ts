@@ -9,299 +9,154 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as IndexRouteImport } from './routes/index'
-import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
-import { Route as AuthRouteImport } from './routes/auth'
-import { Route as AuthenticatedCzatRouteImport } from './routes/_authenticated/czat'
-import { Route as AuthenticatedDoPrzeczytaniaRouteImport } from './routes/_authenticated/do-przeczytania'
-import { Route as AuthenticatedDodajRouteImport } from './routes/_authenticated/dodaj'
-import { Route as AuthenticatedPolkaRouteImport } from './routes/_authenticated/polka'
-import { Route as AuthenticatedProfilRouteImport } from './routes/_authenticated/profil'
-import { Route as AuthenticatedSpotkaniaRouteImport } from './routes/_authenticated/spotkania'
-import { Route as AuthenticatedZnajomiRouteImport } from './routes/_authenticated/znajomi'
-import { Route as AuthenticatedKsiazkaIdRouteImport } from './routes/_authenticated/ksiazka.$id'
-import { Route as AuthenticatedZnajomiIdRouteImport } from './routes/_authenticated/znajomi.$id'
+import { Route as KlubRouteRouteImport } from './routes/_klub/route'
+import { Route as WejscieRouteImport } from './routes/wejscie'
+import { Route as KlubIndexRouteImport } from './routes/_klub/index'
+import { Route as KlubDodajRouteImport } from './routes/_klub/dodaj'
+import { Route as KlubEdytujIdRouteImport } from './routes/_klub/edytuj.$id'
+import { Route as KlubKsiazkaIdRouteImport } from './routes/_klub/ksiazka.$id'
 
-const IndexRoute = IndexRouteImport.update({
+const KlubRouteRoute = KlubRouteRouteImport.update({
+  id: '/_klub',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WejscieRoute = WejscieRouteImport.update({
+  id: '/wejscie',
+  path: '/wejscie',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const KlubIndexRoute = KlubIndexRouteImport.update({
   id: '/',
   path: '/',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => KlubRouteRoute,
 } as any)
-const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
-  id: '/_authenticated',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AuthRoute = AuthRouteImport.update({
-  id: '/auth',
-  path: '/auth',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AuthenticatedCzatRoute = AuthenticatedCzatRouteImport.update({
-  id: '/czat',
-  path: '/czat',
-  getParentRoute: () => AuthenticatedRouteRoute,
-} as any)
-const AuthenticatedDoPrzeczytaniaRoute =
-  AuthenticatedDoPrzeczytaniaRouteImport.update({
-    id: '/do-przeczytania',
-    path: '/do-przeczytania',
-    getParentRoute: () => AuthenticatedRouteRoute,
-  } as any)
-const AuthenticatedDodajRoute = AuthenticatedDodajRouteImport.update({
+const KlubDodajRoute = KlubDodajRouteImport.update({
   id: '/dodaj',
   path: '/dodaj',
-  getParentRoute: () => AuthenticatedRouteRoute,
+  getParentRoute: () => KlubRouteRoute,
 } as any)
-const AuthenticatedPolkaRoute = AuthenticatedPolkaRouteImport.update({
-  id: '/polka',
-  path: '/polka',
-  getParentRoute: () => AuthenticatedRouteRoute,
+const KlubEdytujIdRoute = KlubEdytujIdRouteImport.update({
+  id: '/edytuj/$id',
+  path: '/edytuj/$id',
+  getParentRoute: () => KlubRouteRoute,
 } as any)
-const AuthenticatedProfilRoute = AuthenticatedProfilRouteImport.update({
-  id: '/profil',
-  path: '/profil',
-  getParentRoute: () => AuthenticatedRouteRoute,
-} as any)
-const AuthenticatedSpotkaniaRoute = AuthenticatedSpotkaniaRouteImport.update({
-  id: '/spotkania',
-  path: '/spotkania',
-  getParentRoute: () => AuthenticatedRouteRoute,
-} as any)
-const AuthenticatedZnajomiRoute = AuthenticatedZnajomiRouteImport.update({
-  id: '/znajomi',
-  path: '/znajomi',
-  getParentRoute: () => AuthenticatedRouteRoute,
-} as any)
-const AuthenticatedKsiazkaIdRoute = AuthenticatedKsiazkaIdRouteImport.update({
+const KlubKsiazkaIdRoute = KlubKsiazkaIdRouteImport.update({
   id: '/ksiazka/$id',
   path: '/ksiazka/$id',
-  getParentRoute: () => AuthenticatedRouteRoute,
-} as any)
-const AuthenticatedZnajomiIdRoute = AuthenticatedZnajomiIdRouteImport.update({
-  id: '/$id',
-  path: '/$id',
-  getParentRoute: () => AuthenticatedZnajomiRoute,
+  getParentRoute: () => KlubRouteRoute,
 } as any)
 
 export interface FileRoutesByFullPath {
-  '/': typeof IndexRoute
-  '/auth': typeof AuthRoute
-  '/czat': typeof AuthenticatedCzatRoute
-  '/do-przeczytania': typeof AuthenticatedDoPrzeczytaniaRoute
-  '/dodaj': typeof AuthenticatedDodajRoute
-  '/polka': typeof AuthenticatedPolkaRoute
-  '/profil': typeof AuthenticatedProfilRoute
-  '/spotkania': typeof AuthenticatedSpotkaniaRoute
-  '/znajomi': typeof AuthenticatedZnajomiRouteWithChildren
-  '/ksiazka/$id': typeof AuthenticatedKsiazkaIdRoute
-  '/znajomi/$id': typeof AuthenticatedZnajomiIdRoute
+  '/': typeof KlubIndexRoute
+  '/wejscie': typeof WejscieRoute
+  '/dodaj': typeof KlubDodajRoute
+  '/edytuj/$id': typeof KlubEdytujIdRoute
+  '/ksiazka/$id': typeof KlubKsiazkaIdRoute
 }
 export interface FileRoutesByTo {
-  '/': typeof IndexRoute
-  '/auth': typeof AuthRoute
-  '/czat': typeof AuthenticatedCzatRoute
-  '/do-przeczytania': typeof AuthenticatedDoPrzeczytaniaRoute
-  '/dodaj': typeof AuthenticatedDodajRoute
-  '/polka': typeof AuthenticatedPolkaRoute
-  '/profil': typeof AuthenticatedProfilRoute
-  '/spotkania': typeof AuthenticatedSpotkaniaRoute
-  '/znajomi': typeof AuthenticatedZnajomiRouteWithChildren
-  '/ksiazka/$id': typeof AuthenticatedKsiazkaIdRoute
-  '/znajomi/$id': typeof AuthenticatedZnajomiIdRoute
+  '/wejscie': typeof WejscieRoute
+  '/dodaj': typeof KlubDodajRoute
+  '/': typeof KlubIndexRoute
+  '/edytuj/$id': typeof KlubEdytujIdRoute
+  '/ksiazka/$id': typeof KlubKsiazkaIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
-  '/': typeof IndexRoute
-  '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
-  '/auth': typeof AuthRoute
-  '/_authenticated/czat': typeof AuthenticatedCzatRoute
-  '/_authenticated/do-przeczytania': typeof AuthenticatedDoPrzeczytaniaRoute
-  '/_authenticated/dodaj': typeof AuthenticatedDodajRoute
-  '/_authenticated/polka': typeof AuthenticatedPolkaRoute
-  '/_authenticated/profil': typeof AuthenticatedProfilRoute
-  '/_authenticated/spotkania': typeof AuthenticatedSpotkaniaRoute
-  '/_authenticated/znajomi': typeof AuthenticatedZnajomiRouteWithChildren
-  '/_authenticated/ksiazka/$id': typeof AuthenticatedKsiazkaIdRoute
-  '/_authenticated/znajomi/$id': typeof AuthenticatedZnajomiIdRoute
+  '/_klub': typeof KlubRouteRouteWithChildren
+  '/wejscie': typeof WejscieRoute
+  '/_klub/dodaj': typeof KlubDodajRoute
+  '/_klub/': typeof KlubIndexRoute
+  '/_klub/edytuj/$id': typeof KlubEdytujIdRoute
+  '/_klub/ksiazka/$id': typeof KlubKsiazkaIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths:
-    | '/'
-    | '/auth'
-    | '/czat'
-    | '/do-przeczytania'
-    | '/dodaj'
-    | '/polka'
-    | '/profil'
-    | '/spotkania'
-    | '/znajomi'
-    | '/ksiazka/$id'
-    | '/znajomi/$id'
+  fullPaths: '/' | '/wejscie' | '/dodaj' | '/edytuj/$id' | '/ksiazka/$id'
   fileRoutesByTo: FileRoutesByTo
-  to:
-    | '/'
-    | '/auth'
-    | '/czat'
-    | '/do-przeczytania'
-    | '/dodaj'
-    | '/polka'
-    | '/profil'
-    | '/spotkania'
-    | '/znajomi'
-    | '/ksiazka/$id'
-    | '/znajomi/$id'
+  to: '/wejscie' | '/dodaj' | '/' | '/edytuj/$id' | '/ksiazka/$id'
   id:
     | '__root__'
-    | '/'
-    | '/_authenticated'
-    | '/auth'
-    | '/_authenticated/czat'
-    | '/_authenticated/do-przeczytania'
-    | '/_authenticated/dodaj'
-    | '/_authenticated/polka'
-    | '/_authenticated/profil'
-    | '/_authenticated/spotkania'
-    | '/_authenticated/znajomi'
-    | '/_authenticated/ksiazka/$id'
-    | '/_authenticated/znajomi/$id'
+    | '/_klub'
+    | '/wejscie'
+    | '/_klub/dodaj'
+    | '/_klub/'
+    | '/_klub/edytuj/$id'
+    | '/_klub/ksiazka/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
-  IndexRoute: typeof IndexRoute
-  AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
-  AuthRoute: typeof AuthRoute
+  KlubRouteRoute: typeof KlubRouteRouteWithChildren
+  WejscieRoute: typeof WejscieRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/_authenticated': {
-      id: '/_authenticated'
+    '/_klub': {
+      id: '/_klub'
       path: ''
       fullPath: '/'
-      preLoaderRoute: typeof AuthenticatedRouteRouteImport
+      preLoaderRoute: typeof KlubRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/auth': {
-      id: '/auth'
-      path: '/auth'
-      fullPath: '/auth'
-      preLoaderRoute: typeof AuthRouteImport
+    '/wejscie': {
+      id: '/wejscie'
+      path: '/wejscie'
+      fullPath: '/wejscie'
+      preLoaderRoute: typeof WejscieRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/_authenticated/czat': {
-      id: '/_authenticated/czat'
-      path: '/czat'
-      fullPath: '/czat'
-      preLoaderRoute: typeof AuthenticatedCzatRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
+    '/_klub/': {
+      id: '/_klub/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof KlubIndexRouteImport
+      parentRoute: typeof KlubRouteRoute
     }
-    '/_authenticated/do-przeczytania': {
-      id: '/_authenticated/do-przeczytania'
-      path: '/do-przeczytania'
-      fullPath: '/do-przeczytania'
-      preLoaderRoute: typeof AuthenticatedDoPrzeczytaniaRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
-    '/_authenticated/dodaj': {
-      id: '/_authenticated/dodaj'
+    '/_klub/dodaj': {
+      id: '/_klub/dodaj'
       path: '/dodaj'
       fullPath: '/dodaj'
-      preLoaderRoute: typeof AuthenticatedDodajRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
+      preLoaderRoute: typeof KlubDodajRouteImport
+      parentRoute: typeof KlubRouteRoute
     }
-    '/_authenticated/polka': {
-      id: '/_authenticated/polka'
-      path: '/polka'
-      fullPath: '/polka'
-      preLoaderRoute: typeof AuthenticatedPolkaRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
+    '/_klub/edytuj/$id': {
+      id: '/_klub/edytuj/$id'
+      path: '/edytuj/$id'
+      fullPath: '/edytuj/$id'
+      preLoaderRoute: typeof KlubEdytujIdRouteImport
+      parentRoute: typeof KlubRouteRoute
     }
-    '/_authenticated/profil': {
-      id: '/_authenticated/profil'
-      path: '/profil'
-      fullPath: '/profil'
-      preLoaderRoute: typeof AuthenticatedProfilRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
-    '/_authenticated/spotkania': {
-      id: '/_authenticated/spotkania'
-      path: '/spotkania'
-      fullPath: '/spotkania'
-      preLoaderRoute: typeof AuthenticatedSpotkaniaRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
-    '/_authenticated/znajomi': {
-      id: '/_authenticated/znajomi'
-      path: '/znajomi'
-      fullPath: '/znajomi'
-      preLoaderRoute: typeof AuthenticatedZnajomiRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
-    '/_authenticated/ksiazka/$id': {
-      id: '/_authenticated/ksiazka/$id'
+    '/_klub/ksiazka/$id': {
+      id: '/_klub/ksiazka/$id'
       path: '/ksiazka/$id'
       fullPath: '/ksiazka/$id'
-      preLoaderRoute: typeof AuthenticatedKsiazkaIdRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
-    '/_authenticated/znajomi/$id': {
-      id: '/_authenticated/znajomi/$id'
-      path: '/$id'
-      fullPath: '/znajomi/$id'
-      preLoaderRoute: typeof AuthenticatedZnajomiIdRouteImport
-      parentRoute: typeof AuthenticatedZnajomiRoute
+      preLoaderRoute: typeof KlubKsiazkaIdRouteImport
+      parentRoute: typeof KlubRouteRoute
     }
   }
 }
 
-interface AuthenticatedZnajomiRouteChildren {
-  AuthenticatedZnajomiIdRoute: typeof AuthenticatedZnajomiIdRoute
+interface KlubRouteRouteChildren {
+  KlubDodajRoute: typeof KlubDodajRoute
+  KlubIndexRoute: typeof KlubIndexRoute
+  KlubEdytujIdRoute: typeof KlubEdytujIdRoute
+  KlubKsiazkaIdRoute: typeof KlubKsiazkaIdRoute
 }
 
-const AuthenticatedZnajomiRouteChildren: AuthenticatedZnajomiRouteChildren = {
-  AuthenticatedZnajomiIdRoute: AuthenticatedZnajomiIdRoute,
+const KlubRouteRouteChildren: KlubRouteRouteChildren = {
+  KlubDodajRoute: KlubDodajRoute,
+  KlubIndexRoute: KlubIndexRoute,
+  KlubEdytujIdRoute: KlubEdytujIdRoute,
+  KlubKsiazkaIdRoute: KlubKsiazkaIdRoute,
 }
 
-const AuthenticatedZnajomiRouteWithChildren =
-  AuthenticatedZnajomiRoute._addFileChildren(AuthenticatedZnajomiRouteChildren)
-
-interface AuthenticatedRouteRouteChildren {
-  AuthenticatedCzatRoute: typeof AuthenticatedCzatRoute
-  AuthenticatedDoPrzeczytaniaRoute: typeof AuthenticatedDoPrzeczytaniaRoute
-  AuthenticatedDodajRoute: typeof AuthenticatedDodajRoute
-  AuthenticatedPolkaRoute: typeof AuthenticatedPolkaRoute
-  AuthenticatedProfilRoute: typeof AuthenticatedProfilRoute
-  AuthenticatedSpotkaniaRoute: typeof AuthenticatedSpotkaniaRoute
-  AuthenticatedZnajomiRoute: typeof AuthenticatedZnajomiRouteWithChildren
-  AuthenticatedKsiazkaIdRoute: typeof AuthenticatedKsiazkaIdRoute
-}
-
-const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
-  AuthenticatedCzatRoute: AuthenticatedCzatRoute,
-  AuthenticatedDoPrzeczytaniaRoute: AuthenticatedDoPrzeczytaniaRoute,
-  AuthenticatedDodajRoute: AuthenticatedDodajRoute,
-  AuthenticatedPolkaRoute: AuthenticatedPolkaRoute,
-  AuthenticatedProfilRoute: AuthenticatedProfilRoute,
-  AuthenticatedSpotkaniaRoute: AuthenticatedSpotkaniaRoute,
-  AuthenticatedZnajomiRoute: AuthenticatedZnajomiRouteWithChildren,
-  AuthenticatedKsiazkaIdRoute: AuthenticatedKsiazkaIdRoute,
-}
-
-const AuthenticatedRouteRouteWithChildren =
-  AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
+const KlubRouteRouteWithChildren = KlubRouteRoute._addFileChildren(
+  KlubRouteRouteChildren,
+)
 
 const rootRouteChildren: RootRouteChildren = {
-  IndexRoute: IndexRoute,
-  AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
-  AuthRoute: AuthRoute,
+  KlubRouteRoute: KlubRouteRouteWithChildren,
+  WejscieRoute: WejscieRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
