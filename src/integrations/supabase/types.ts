@@ -23,6 +23,7 @@ export type Database = {
           recommendation_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           body: string
           created_at?: string
@@ -64,6 +65,7 @@ export type Database = {
           max_uses: number
           uses: number
         }
+        ComputedFields: never
         Insert: {
           code: string
           created_at?: string
@@ -85,6 +87,7 @@ export type Database = {
           meeting_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           meeting_id: string
           user_id?: string
@@ -121,6 +124,7 @@ export type Database = {
           title: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -165,6 +169,7 @@ export type Database = {
           id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           body: string
           created_at?: string
@@ -195,6 +200,7 @@ export type Database = {
           favorite_genres: string | null
           id: string
         }
+        ComputedFields: never
         Insert: {
           bio?: string | null
           created_at?: string
@@ -217,6 +223,7 @@ export type Database = {
           recommendation_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           recommendation_id: string
@@ -251,18 +258,19 @@ export type Database = {
           created_at: string
           genre: string | null
           id: string
-          links: Json
+          links: NonNullable<Json>
           title: string
           user_id: string
           why: string
         }
+        ComputedFields: never
         Insert: {
           author: string
           cover_url?: string | null
           created_at?: string
           genre?: string | null
           id?: string
-          links?: Json
+          links?: NonNullable<Json>
           title: string
           user_id?: string
           why: string
@@ -273,7 +281,7 @@ export type Database = {
           created_at?: string
           genre?: string | null
           id?: string
-          links?: Json
+          links?: NonNullable<Json>
           title?: string
           user_id?: string
           why?: string
