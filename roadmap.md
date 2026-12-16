@@ -1,12 +1,12 @@
 # Roadmap
 
-## Uproszczona wersja (grudzień 2026)
-- [x] Wejście na wspólne hasło klubu + imię (bez kont)
-- [x] Wspólny feed: najnowsze na górze, wyszukiwarka, filtr „poleca…”
-- [x] Dodawanie/edycja: tytuł, autor, kategoria, kto poleca, opis, okładka ze zdjęcia
-- [x] Udostępnianie na WhatsAppie
-- [x] Usuwanie = ukrywanie + historia zmian (tabela `change_log`, widok `historia_zmian`)
-- [x] Usunięte: konta, zaproszenia, oceny, komentarze, spotkania, czat, znajomi, linki do księgarń
+## Simplified version (December 2026)
+- [x] Entry with a shared club password + your name (no accounts)
+- [x] Shared feed: newest first, search, "recommended by…" filter
+- [x] Add/edit: title, author, category, who recommends it, description, cover from a photo
+- [x] Share to WhatsApp
+- [x] Delete = hide + change history (`change_log` table, `historia_zmian` view)
+- [x] Removed: accounts, invitations, ratings, comments, meetings, chat, friends, bookstore links
 
-## Na później
-- [ ] Osobista lista „Do przeczytania” (przypisana do imienia)
+## Later
+- [ ] Personal "To read" list (tied to a name) — [spec](docs/specs/to-read-list.md)

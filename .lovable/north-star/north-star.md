@@ -2,8 +2,8 @@
 
 # Gwiazda przewodnia
 
-Przyjaciółki znajdują i czytają dobre książki polecane przez siebie nawzajem
+Grupa przyjaciół nie gubi swoich rekomendacji czytelniczych, a WhatsApp zostaje sercem grupy
 
 ## Wskaźnik
 
-Polecone książki ocenione przez inną osobę z grupy niż polecająca, co miesiąc
+Nowe książki dodane na półkę, co miesiąc
