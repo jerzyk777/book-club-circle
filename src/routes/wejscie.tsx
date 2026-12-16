@@ -1,5 +1,6 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
+import { useQueryClient } from "@tanstack/react-query";
 import { Loader2 } from "lucide-react";
 import { z } from "zod";
 import { Button } from "@/components/ui/button";
@@ -16,14 +17,19 @@ export const Route = createFileRoute("/wejscie")({
   component: Gate,
 });
 
-/** Tylko ścieżki wewnątrz aplikacji. */
+/** Tylko ścieżki wewnątrz aplikacji – i nigdy z powrotem na ekran wejścia (to tworzyło pętlę). */
 function safeTarget(target: string | undefined) {
-  return target && target.startsWith("/") && !target.startsWith("//") ? target : "/";
+  if (!target || !target.startsWith("/") || target.startsWith("//")) return "/";
+  if (target === "/wejscie" || target.startsWith("/wejscie?") || target.startsWith("/wejscie/")) {
+    return "/";
+  }
+  return target;
 }
 
 function Gate() {
   const { dokad } = Route.useSearch();
   const navigate = useNavigate();
+  const queryClient = useQueryClient();
   const [password, setPassword] = useState("");
   const [name, setName] = useState("");
   const [error, setError] = useState<string | null>(null);
@@ -39,6 +45,8 @@ function Gate() {
         setError("To nie jest hasło klubu. Spróbuj jeszcze raz.");
         return;
       }
+      // Czyścimy pamięć podręczną, żeby stary błąd „złe hasło” nie wylogował od razu.
+      queryClient.clear();
       setSession({ password, name: cleanName(name) });
       await navigate({ href: safeTarget(dokad), replace: true });
     } catch {

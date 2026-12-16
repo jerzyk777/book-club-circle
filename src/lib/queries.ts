@@ -11,7 +11,8 @@ export function isWrongPassword(error: unknown) {
 export function useBooks() {
   const { password } = useRequiredSession();
   const query = useQuery({
-    queryKey: ["books"],
+    // Hasło w kluczu: po zmianie hasła stary błąd nie miesza się z nowym logowaniem.
+    queryKey: ["books", password],
     queryFn: () => listBooks({ data: { password } }),
   });
   // Jeśli hasło klubu zostało zmienione – wróć do ekranu wejścia.

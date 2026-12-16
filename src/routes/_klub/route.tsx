@@ -7,6 +7,7 @@ import {
   useRouterState,
 } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
+import { useQueryClient } from "@tanstack/react-query";
 import { LogOut, Plus, UserRound } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -40,6 +41,7 @@ export const Route = createFileRoute("/_klub")({
 function ClubLayout() {
   const session = useSession();
   const navigate = useNavigate();
+  const queryClient = useQueryClient();
   const href = useRouterState({ select: (s) => s.location.href });
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const onAddPage = pathname === "/dodaj";
@@ -86,7 +88,13 @@ function ClubLayout() {
                   <UserRound className="h-4 w-4" />
                   Zmień imię
                 </DropdownMenuItem>
-                <DropdownMenuItem className="py-2.5" onSelect={() => clearSession()}>
+                <DropdownMenuItem
+                  className="py-2.5"
+                  onSelect={() => {
+                    queryClient.clear();
+                    clearSession();
+                  }}
+                >
                   <LogOut className="h-4 w-4" />
                   Wyjdź
                 </DropdownMenuItem>
