@@ -2,7 +2,7 @@
 
 # Gwiazda przewodnia
 
-Grupa przyjaciół nie gubi swoich rekomendacji czytelniczych, a WhatsApp zostaje sercem grupy
+Grupa przyjaciół nie gubi swoich rekomendacji czytelniczych, a WhatsApp zostaje sercem grupy.
 
 ## Wskaźnik
 
