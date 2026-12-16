@@ -4,6 +4,17 @@ A deliberately simple web app for a group of friends who swap book recommendatio
 
 Our group lives in a WhatsApp chat. That's where we talk about books, and it should stay that way. The problem is that good recommendations get buried in the chat history, and a few weeks later nobody can find "that novel someone mentioned". Book Club Circle is a shared shelf where those recommendations land and stay easy to find.
 
+The app is in Polish and protected with the group's password, so here's what it looks like inside:
+
+<p>
+  <img src="docs/screenshots/1-login.png" width="200" alt="Entry: shared club password and your name">
+  <img src="docs/screenshots/2-feed.png" width="200" alt="Shared feed of recommended books, with search">
+  <img src="docs/screenshots/3-filter.png" width="200" alt="Filter: recommended by a specific person">
+  <img src="docs/screenshots/4-book.png" width="200" alt="Book page with the recommendation">
+</p>
+
+*Entry with a password and a name · the shared feed · "recommended by" filter · a book page*
+
 ## Product thinking
 
 ### Why so simple?
